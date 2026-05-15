@@ -1,0 +1,496 @@
+/* =========================
+   GLOBAL RESET (MODERN)
+========================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+:root {
+    --primary:#2563eb;
+    --bg:#f6f8fc;
+    --text:#0f172a;
+    --muted:#64748b;
+    --border:rgba(148,163,184,0.25);
+}
+
+body {
+    background:
+        radial-gradient(circle at top left, #dbeafe, transparent 40%),
+        radial-gradient(circle at bottom right, #ede9fe, transparent 40%),
+        var(--bg);
+    color: var(--text);
+}
+
+/* =========================
+   NAVBAR
+========================= */
+.navbar{
+    width: 100%;
+    height: 78px;
+    background:rgba(255,255,255,0.8);
+    backdrop-filter:blur(16px);
+    border-bottom:1px solid rgba(255,255,255,0.3);
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 4px 20px rgba(0,0,0,0.04);
+}
+
+.nav-container{
+    max-width:4000px;
+    margin:auto;
+    height:100%;
+    padding:0 30px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    height:142px;
+    cursor:pointer;
+
+
+}
+
+.brand{
+    margin-right:auto;
+     margin-left:-5px;
+}
+.nav-links{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    display:flex;
+    list-style:none;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:var(--muted);
+    font-weight:600;
+    position:relative;
+    transition:0.3s;
+}
+
+.nav-links a:hover,
+.nav-links .active{
+    color:var(--primary);
+}
+
+.nav-links a::after{
+    content:'';
+    position:absolute;
+    left:0;
+    bottom:-6px;
+    width:0%;
+    height:2px;
+    background:var(--primary);
+    transition:0.3s;
+}
+
+.nav-links a:hover::after,
+.nav-links .active::after{
+    width:100%;
+}
+
+/* =========================
+   MODERN SIGN OUT BUTTON
+========================= */
+.sign-out{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    
+
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 8px 18px;
+    border-radius: 12px;
+
+    background: linear-gradient(135deg,#ef4444,#e11d48);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 10px 25px rgba(239,68,68,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.2);
+
+    backdrop-filter: blur(10px);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+/* Hover */
+.sign-out:hover{
+    transform: translateY(-3px);
+
+    background: linear-gradient(135deg,#ff5a5a,#be123c);
+
+    box-shadow:
+        0 16px 35px rgba(239,68,68,0.35),
+        inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+/* Click */
+.sign-out:active{
+    transform: scale(0.96);
+}
+
+/* Shine Effect */
+.sign-out::before{
+    content:'';
+
+    position:absolute;
+    top:0;
+    left:-75%;
+
+    width:45%;
+    height:100%;
+
+    background:rgba(255,255,255,0.25);
+
+    transform:skewX(-25deg);
+
+    transition:0.7s;
+}
+
+.sign-out:hover::before{
+    left:130%;
+}
+
+/* Optional Icon */
+.sign-out i{
+    font-size:13px;
+}
+
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+.main-layout{
+    display:flex;
+    min-height:calc(100vh - 72px);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+.sidebar{
+    width:280px;
+    padding:24px;
+    background:rgba(255,255,255,0.7);
+    backdrop-filter:blur(14px);
+    border-right:1px solid rgba(255,255,255,0.4);
+}
+
+/* PROFILE CARD */
+.admin-profile{
+    background:white;
+    border-radius:22px;
+    padding:18px;
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:28px;
+    box-shadow:var(--shadow);
+}
+
+.avatar{
+    width:52px;
+    height:52px;
+
+    border-radius:16px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #60a5fa
+    );
+
+    color:white;
+    font-size:18px;
+    font-weight:700;
+}
+
+.admin-info h3{
+    font-size:15px;
+    margin-bottom:4px;
+}
+
+.admin-info p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+/* SIDEBAR NAV */
+.side-nav a{
+    display:flex;
+    align-items:center;
+    gap:12px;
+
+    text-decoration:none;
+    color:#374151;
+
+    padding:14px 16px;
+    border-radius:14px;
+
+    margin-bottom:8px;
+
+    transition:0.25s ease;
+}
+
+.side-nav a i{
+    width:18px;
+}
+
+.side-nav a:hover{
+    background:#eff6ff;
+    color:var(--primary);
+    transform:translateX(4px);
+}
+
+.side-nav a.active{
+    background:linear-gradient(
+        135deg,
+        #2563eb,
+        #3b82f6
+    );
+
+    color:white;
+    font-weight:600;
+}
+
+/* MENU */
+.menu a {
+    text-decoration: none;
+    color: #475569;
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    border-radius: 10px;
+    font-weight: 600;
+    transition: 0.25s;
+}
+
+.menu a:hover {
+    background: #f1f5ff;
+    color: var(--primary);
+    transform: translateX(3px);
+}
+
+.menu li.active a {
+    background: #e0e7ff;
+    color: var(--primary);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.main-content {
+    flex: 1;
+    padding: 30px;
+}
+
+.breadcrumb {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.page-title h1 {
+    font-size: 28px;
+}
+
+.page-title p {
+    color: var(--muted);
+    margin-bottom: 25px;
+}
+
+/* =========================
+   STATS GRID (YOUR REQUESTED UPGRADE)
+========================= */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 22px;
+    margin-bottom: 35px;
+}
+
+/* STAT CARD BASE */
+.card {
+    position: relative;
+    overflow: hidden;
+    padding: 26px;
+    border-radius: 22px;
+    color: white;
+    transition: 0.35s;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* FLOATING CIRCLE */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.15);
+    top: -40px;
+    right: -40px;
+}
+
+/* ICON + TEXT */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-weight: 600;
+}
+
+.card h2 {
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* GRADIENT COLORS (YOUR REQUESTED ONES) */
+.revenue {
+    background: linear-gradient(135deg,#1635e6,#545b64);
+}
+
+.listings {
+    background: linear-gradient(135deg,#58f165,#5c635f);
+}
+
+.approvals {
+    background: linear-gradient(135deg,#fa64a7,#f472b6);
+}
+
+/* =========================
+   TABLE SECTION (MODERN CLEAN)
+========================= */
+.listings-section {
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(18px);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+}
+
+.section-header h3 {
+    font-size: 18px;
+}
+
+.section-header p {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    font-size: 12px;
+    color: var(--muted);
+    padding-bottom: 10px;
+}
+
+td {
+    padding: 14px 0;
+    font-size: 13px;
+    border-top: 1px solid #eef2f7;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+/* =========================
+   STATUS BADGES
+========================= */
+.status {
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status.approved {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status.pending {
+    background: #fef9c3;
+    color: #854d0e;
+}
+
+/* =========================
+   VEHICLE CELL
+========================= */
+.vehicle-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.vehicle-cell img {
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 1024px) {
+    .stats-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .nav-links {
+        display: none;
+    }
+}
